@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  secunda-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./secunda.db
+      - API_KEY=your-static-api-key-here
+      - APP_NAME=Secunda API
+      - DEBUG=true
+    volumes:
+      - ./secunda.db:/app/secunda.db
+    restart: unless-stopped
+
+  # Optional: PostgreSQL database for production
+  # postgres:
+  #   image: postgres:15
+  #   environment:
+  #     POSTGRES_DB: secunda
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_PASSWORD: postgres
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - postgres_data:/var/lib/postgresql/data
+
+# volumes:
+#   postgres_data:
